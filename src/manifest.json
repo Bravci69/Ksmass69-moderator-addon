@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "Ksmass69 – ovládanie streamu",
+  "short_name": "Ksmass69",
+  "version": "1.0.0",
+  "description": "Tlačidlá na scény, hru a názov streamu priamo v chate twitch.tv/ksmass69. Pre moderátorov, editorov a vlastníka kanála.",
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "96": "icons/96.png",
+    "128": "icons/128.png"
+  },
+  "action": {
+    "default_title": "Ksmass69 – ovládanie streamu",
+    "default_popup": "settings.html"
+  },
+  "options_ui": {
+    "page": "settings.html",
+    "open_in_tab": true
+  },
+  "permissions": ["storage"],
+  "content_scripts": [
+    {
+      "matches": ["https://www.twitch.tv/*"],
+      "js": ["page.js"],
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://www.twitch.tv/*"],
+      "js": ["config.js", "twitch.js", "panel-css.js", "panel.js"]
+    }
+  ]
+}

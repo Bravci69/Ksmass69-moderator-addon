@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="sk">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ksmass69 – ovládanie streamu</title>
+    <meta name="description" content="Addon do prehliadača pre moderátorov kanála ksmass69. Scény, hru aj názov streamu zmeníš jedným klikom v chate.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://bravci69.github.io/Ksmass69-moderator-addon/">
+    <meta property="og:title" content="Ovládaj stream priamo z chatu">
+    <meta property="og:description" content="Addon do prehliadača pre moderátorov kanála ksmass69. Scény, hru aj názov streamu zmeníš jedným klikom v chate.">
+    <meta property="og:image" content="https://bravci69.github.io/Ksmass69-moderator-addon/img/odkaz.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="sk_SK">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#284cb8">
+    <meta name="color-scheme" content="dark">
+    <link rel="icon" href="icon-48.png" sizes="48x48" type="image/png">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="preload" href="fonts/barlow-semi-condensed-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main>
+      <div class="console">
+        <header>
+          <img src="icon.svg" width="36" height="36" alt="">
+          <p>Ksmass69 – ovládanie streamu</p>
+        </header>
+
+        <h1>Ovládaj stream priamo z&nbsp;chatu</h1>
+        <p class="lead">Addon do prehliadača, ktorý na kanáli <a href="https://www.twitch.tv/ksmass69">twitch.tv/ksmass69</a> pridá nad políčko chatu tlačidlá na scény, hru a&nbsp;názov streamu. Je pre moderátorov, editorov a&nbsp;vlastníka kanála.</p>
+
+        <!-- Výber zobrazí skript nižšie. Bez neho je vidieť všetky prehliadače naraz. -->
+        <fieldset class="picker" hidden>
+          <legend>Vyber prehliadač, v&nbsp;ktorom chceš addon používať.</legend>
+          <div class="keys">
+            <label><input type="radio" name="browser" value="chrome" autocomplete="off"><span>Chrome</span></label>
+            <label><input type="radio" name="browser" value="edge" autocomplete="off"><span>Edge</span></label>
+            <label><input type="radio" name="browser" value="firefox" autocomplete="off"><span>Firefox</span></label>
+            <label><input type="radio" name="browser" value="opera" autocomplete="off"><span>Opera</span></label>
+            <label><input type="radio" name="browser" value="safari" autocomplete="off"><span>Safari</span></label>
+          </div>
+          <p class="notice" hidden></p>
+        </fieldset>
+
+        <section class="browser" id="chrome" data-min="123">
+          <div class="get">
+            <a class="download" href="ksmass69-chrome.zip" download>Stiahnuť pre Chrome</a>
+            <p>Potrebuješ Chrome 123 alebo novší.</p>
+          </div>
+          <div>
+            <h2>Inštalácia v&nbsp;Chrome</h2>
+            <ol>
+              <li>Rozbaľ stiahnutý zip do priečinka, kde už zostane. Keď ho zmažeš alebo presunieš, addon prestane fungovať.</li>
+              <li>Otvor <code class="address">chrome://extensions</code> a&nbsp;vpravo hore zapni <b>Režim pre vývojárov</b> (Developer mode).</li>
+              <li>Klikni na <b>Načítať rozbalené</b> (Load unpacked) a&nbsp;vyber priečinok, v&nbsp;ktorom je súbor <code>manifest.json</code>.</li>
+              <li>Obnov stránku Twitchu.</li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="browser" id="edge" data-min="123">
+          <div class="get">
+            <a class="download" href="ksmass69-edge.zip" download>Stiahnuť pre Edge</a>
+            <p>Potrebuješ Edge 123 alebo novší.</p>
+          </div>
+          <div>
+            <h2>Inštalácia v&nbsp;Edge</h2>
+            <ol>
+              <li>Rozbaľ stiahnutý zip do priečinka, kde už zostane. Keď ho zmažeš alebo presunieš, addon prestane fungovať.</li>
+              <li>Otvor <code class="address">edge://extensions</code> a&nbsp;vľavo dole zapni <b>Režim vývojára</b> (Developer mode).</li>
+              <li>Klikni na <b>Načítať rozbalené</b> (Load unpacked) a&nbsp;vyber priečinok, v&nbsp;ktorom je súbor <code>manifest.json</code>.</li>
+              <li>Obnov stránku Twitchu.</li>
+            </ol>
+            <p>Edge môže pri spustení upozorniť, že máš rozšírenie v&nbsp;režime vývojára. Je to preto, že addon nie je z&nbsp;obchodu Microsoftu. Nechaj ho zapnutý, inak tlačidlá zmiznú.</p>
+          </div>
+        </section>
+
+        <section class="browser" id="firefox" data-min="142">
+          <div class="get">
+            <a class="download" href="ksmass69-firefox.zip" download>Stiahnuť pre Firefox</a>
+            <p>Potrebuješ Firefox 142 alebo novší.</p>
+          </div>
+          <div>
+            <h2>Inštalácia vo Firefoxe</h2>
+            <ol>
+              <li>Zip nerozbaľuj, Firefox ho načíta tak, ako je.</li>
+              <li>Otvor <code class="address">about:debugging#/runtime/this-firefox</code></li>
+              <li>Klikni na <b>Načítať dočasný doplnok…</b> (Load Temporary Add-on) a&nbsp;vyber stiahnutý zip.</li>
+              <li>Obnov stránku Twitchu.</li>
+            </ol>
+            <p>Firefox si addon nechá iba do zatvorenia, lebo ešte nie je podpísaný Mozillou. Po každom spustení ho treba načítať znova, nastavenia však zostanú.</p>
+          </div>
+        </section>
+
+        <section class="browser" id="opera" data-min="109">
+          <div class="get">
+            <a class="download" href="ksmass69-opera.zip" download>Stiahnuť pre Operu</a>
+            <p>Potrebuješ Operu 109 alebo novšiu. Platí to aj pre Operu GX.</p>
+          </div>
+          <div>
+            <h2>Inštalácia v&nbsp;Opere</h2>
+            <ol>
+              <li>Rozbaľ stiahnutý zip do priečinka, kde už zostane. Keď ho zmažeš alebo presunieš, addon prestane fungovať.</li>
+              <li>Otvor <code class="address">opera://extensions</code> a&nbsp;vpravo hore zapni <b>Režim vývojára</b> (Developer mode).</li>
+              <li>Klikni na <b>Načítať rozbalené</b> (Load unpacked) a&nbsp;vyber priečinok, v&nbsp;ktorom je súbor <code>manifest.json</code>.</li>
+              <li>Obnov stránku Twitchu.</li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="browser" id="safari" data-min="18">
+          <div class="get">
+            <a class="download" href="ksmass69-safari.zip" download>Stiahnuť pre Safari</a>
+            <p>Potrebuješ Mac a&nbsp;Safari 18 alebo novšie. Túto verziu zatiaľ nikto nevyskúšal.</p>
+          </div>
+          <div>
+            <h2>Inštalácia v&nbsp;Safari</h2>
+            <ol>
+              <li>V&nbsp;Nastaveniach Safari na karte Pokročilé zapni funkcie pre webových vývojárov (Show features for web developers).</li>
+              <li>Na karte Vývojár (Developer) klikni na <b>Add Temporary Extension…</b>, vyber stiahnutý zip alebo jeho rozbalený priečinok a&nbsp;potvrď upozornenie na nepodpísaný addon.</li>
+              <li>Na Twitchi klikni na ikonu addonu vedľa adresy a&nbsp;povoľ ho na <code>www.twitch.tv</code>.</li>
+            </ol>
+            <p>Safari addon odstráni po 24 hodinách alebo po svojom ukončení. Potom ho treba pridať znova.</p>
+          </div>
+        </section>
+
+        <script>
+          // Spozná prehliadač, rozsvieti jeho tlačidlo a nechá vidieť iba jeho zip a postup.
+          // Poradie je dôležité: Edge a Opera sa hlásia aj ako Chrome a Chrome sa hlási aj ako Safari.
+          const PATTERNS = {
+            edge: /Edg(?:A|iOS)?\/(\d+)/,
+            opera: /(?:OPR|OPT|OPX)\/(\d+)/,
+            firefox: /(?:Firefox|FxiOS)\/(\d+)/,
+            chrome: /(?:Chrome|CriOS)\/(\d+)/,
+            safari: /Version\/(\d+).* Safari\//,
+          };
+
+          const ua = navigator.userAgent;
+          const mine = Object.keys(PATTERNS).find((name) => PATTERNS[name].test(ua));
+          // iPad sa hlási ako Mac, prezradí ho dotyková obrazovka.
+          const mobile = /Android|iPhone|iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+
+          const picker = document.querySelector('.picker');
+          const notice = picker.querySelector('.notice');
+
+          function show(name) {
+            for (const key of picker.querySelectorAll('input')) key.checked = key.value === name;
+            for (const section of document.querySelectorAll('.browser')) section.hidden = section.id !== name;
+          }
+
+          function warn(text) {
+            notice.textContent = text;
+            notice.hidden = false;
+          }
+
+          show(mine ?? 'chrome');
+          picker.addEventListener('change', (event) => show(event.target.value));
+          picker.hidden = false;
+
+          if (mobile) {
+            warn('Na telefóne ani tablete addon nefunguje. Otvor túto stránku na počítači.');
+          } else if (mine) {
+            const name = picker.querySelector(':checked + span').textContent;
+            picker.querySelector('legend').textContent = `Tvoj prehliadač je ${name}. Sťahuješ pre iný? Klikni naň.`;
+
+            const version = Number(ua.match(PATTERNS[mine])[1]);
+            const needed = Number(document.getElementById(mine).dataset.min);
+            if (version < needed) warn(`Máš verziu ${version}, addon potrebuje aspoň ${needed}. Najprv aktualizuj prehliadač.`);
+          }
+
+          // Adresy ako chrome://extensions sa zo stránky otvoriť nedajú, preto sa dajú aspoň skopírovať.
+          for (const address of document.querySelectorAll('.address')) {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.textContent = 'Kopírovať';
+            button.addEventListener('click', async () => {
+              await navigator.clipboard.writeText(address.textContent);
+              button.textContent = 'Skopírované';
+              setTimeout(() => { button.textContent = 'Kopírovať'; }, 1500);
+            });
+            address.after(' ', button);
+          }
+        </script>
+      </div>
+
+      <div class="desk">
+        <section>
+          <h2>O&nbsp;čom to je</h2>
+          <p>Scény, hra a&nbsp;názov streamu sa na kanáli menia príkazmi v&nbsp;chate, napríklad <code>!scena Jiná hra</code>. Treba ich poznať naspamäť a&nbsp;napísať úplne presne. Addon ich napíše za teba, stačí kliknúť.</p>
+
+          <div class="screens">
+            <figure>
+              <img src="img/sceny.webp" width="340" height="480" loading="lazy" alt="Chat s tlačidlami scén. Tlačidlo Jiná hra svieti namodro a v chate je príkaz !scena Jiná hra.">
+              <figcaption><h3>Scény</h3>Deväť tlačidiel, zvlášť pre League of Legends a&nbsp;zvlášť pre ostatné hry. Keď príkaz odíde, tlačidlo zmodrie.</figcaption>
+            </figure>
+            <figure>
+              <img src="img/hra.webp" width="340" height="480" loading="lazy" alt="Popup na zmenu hry s obrázkami piatich najhranejších hier a políčkom na názov inej hry.">
+              <figcaption><h3>Hra</h3>Päť najhranejších hier kanála aj s&nbsp;obrázkami. Klikneš a&nbsp;hra je zmenená. Ostatné nájdeš podľa názvu.</figcaption>
+            </figure>
+            <figure>
+              <img src="img/nazov.webp" width="340" height="480" loading="lazy" alt="Popup na zmenu názvu streamu s napísaným novým názvom.">
+              <figcaption><h3>Názov streamu</h3>Súčasný názov je už vyplnený. Upravíš ho a&nbsp;potvrdíš Enterom.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="split">
+          <h2>Pre koho to je</h2>
+          <div>
+            <p>Pre moderátorov, editorov a&nbsp;vlastníka kanála ksmass69. Bežnému divákovi sa po inštalácii nič neukáže a&nbsp;na iných kanáloch sa tlačidlá neukážu nikomu.</p>
+            <p>Príkazy vykonáva bot streamera, a&nbsp;to iba ľuďom, ktorým ich streamer povolil. Ostatným sa v&nbsp;chate iba vypíšu a&nbsp;nič sa nezmení.</p>
+          </div>
+        </section>
+
+        <section class="split">
+          <h2>Dobré vedieť</h2>
+          <dl>
+            <dt>Tlačidlá nevidím</dt>
+            <dd>Obnov stránku Twitchu a&nbsp;skontroluj, či je na nej prihlásený účet, ktorý má na kanáli rolu. V&nbsp;nastaveniach addonu sa dajú tlačidlá zapnúť aj bez nej.</dd>
+            <dt>Príkaz odišiel, ale nič sa nezmenilo</dt>
+            <dd>Bot ti ho zrejme nedovolil. Popros streamera, nech ti ho povolí.</dd>
+            <dt>Dajú sa scény a&nbsp;hry zmeniť?</dt>
+            <dd>Áno, v&nbsp;nastaveniach addonu. Otvoríš ich kliknutím na jeho ikonu. Ak ju nevidíš, je schovaná pod ikonou rozšírení vedľa adresy.</dd>
+            <dt>Ako dostanem novú verziu?</dt>
+            <dd>Sama sa nenainštaluje. Stiahni si nový zip, prepíš ním súbory v&nbsp;pôvodnom priečinku a&nbsp;zapni prehliadač znova. Nastavenia ti zostanú. Vo Firefoxe a&nbsp;Safari stačí načítať nový zip.</dd>
+            <dt>Funguje to na telefóne?</dt>
+            <dd>Nie, iba v&nbsp;prehliadači na počítači.</dd>
+            <dt>K&nbsp;čomu má addon prístup?</dt>
+            <dd>Pracuje iba na Twitchi a&nbsp;nikam inam sa nepripája. Heslo, prihlasovací token ani cookies nečíta.</dd>
+          </dl>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <p>Neoficiálny addon, ktorý s&nbsp;Twitchom nijako nesúvisí. <a href="https://github.com/Bravci69/Ksmass69-moderator-addon">Zdrojový kód je na GitHube.</a></p>
+    </footer>
+  </body>
+</html>

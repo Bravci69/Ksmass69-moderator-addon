@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+  <!-- Deväť scén, jedna svieti -->
+  <rect width="16" height="16" rx="2.6" fill="#1f222b"/>
+  <rect x="1" y="1" width="4" height="4" rx=".7" fill="#5a6072"/>
+  <rect x="6" y="1" width="4" height="4" rx=".7" fill="#5a6072"/>
+  <rect x="11" y="1" width="4" height="4" rx=".7" fill="#5a6072"/>
+  <rect x="1" y="6" width="4" height="4" rx=".7" fill="#5a6072"/>
+  <rect x="6" y="6" width="4" height="4" rx=".7" fill="#3f6df2"/>
+  <rect x="11" y="6" width="4" height="4" rx=".7" fill="#5a6072"/>
+  <rect x="1" y="11" width="4" height="4" rx=".7" fill="#5a6072"/>
+  <rect x="6" y="11" width="4" height="4" rx=".7" fill="#5a6072"/>
+  <rect x="11" y="11" width="4" height="4" rx=".7" fill="#5a6072"/>
+  <rect x="6.2" y="6.2" width="3.6" height="3.6" rx=".5" fill="none" stroke="#dbe4ff" stroke-width=".4"/>
+</svg>

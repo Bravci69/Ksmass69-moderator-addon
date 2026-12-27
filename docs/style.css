@@ -1,0 +1,123 @@
+/* Barlow, licencia vo fonts/LICENSE */
+@font-face { font-family: Barlow; font-weight: 400; font-display: swap; src: url(fonts/barlow-400-latin.woff2) format("woff2"); unicode-range: U+0-FF, U+2013, U+201C-201E, U+2026; }
+@font-face { font-family: Barlow; font-weight: 400; font-display: swap; src: url(fonts/barlow-400-latin-ext.woff2) format("woff2"); unicode-range: U+100-17E; }
+@font-face { font-family: Barlow; font-weight: 600; font-display: swap; src: url(fonts/barlow-600-latin.woff2) format("woff2"); unicode-range: U+0-FF, U+2013, U+201C-201E, U+2026; }
+@font-face { font-family: Barlow; font-weight: 600; font-display: swap; src: url(fonts/barlow-600-latin-ext.woff2) format("woff2"); unicode-range: U+100-17E; }
+@font-face { font-family: "Barlow Semi Condensed"; font-weight: 600; font-display: swap; src: url(fonts/barlow-semi-condensed-600-latin.woff2) format("woff2"); unicode-range: U+0-FF, U+2013, U+201C-201E, U+2026; }
+@font-face { font-family: "Barlow Semi Condensed"; font-weight: 600; font-display: swap; src: url(fonts/barlow-semi-condensed-600-latin-ext.woff2) format("woff2"); unicode-range: U+100-17E; }
+
+/* Plochy a klávesy sú z tmavej témy OBS, modrá je tá, ktorou OBS označuje vybranú scénu. Rovnako svietia tlačidlá v addone. */
+:root {
+  --console: #1d1f26;
+  --desk: #272a33;
+  --key: #3c404d;
+  --key-hover: #4b5061;
+  --lit: #284cb8;
+  --lit-line: #c9d4f5;
+  --text: #e9ebf2;
+  --muted: #b0b5c5;
+  --link: #b3c3ff;
+  --label: "Barlow Semi Condensed", "Arial Narrow", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--console);
+  color: var(--text);
+  font: 400 1.125rem/1.55 Barlow, "Segoe UI", Helvetica, Arial, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+.console, .desk, footer { padding: 28px max(20px, (100% - 1080px) / 2) 88px; }
+.desk { background: var(--desk); }
+
+h1, h2, h3 { margin: 0; font-family: var(--label); font-weight: 600; text-wrap: balance; }
+h1 { margin-top: 64px; font-size: clamp(2.75rem, 8vw, 5.25rem); line-height: 1; letter-spacing: -0.015em; }
+h2 { font-size: 2rem; line-height: 1.15; }
+h3 { font-size: 1.375rem; line-height: 1.3; }
+p { max-width: 62ch; margin: 0 0 1em; text-wrap: pretty; }
+a { color: var(--link); text-underline-offset: 0.15em; }
+a:hover { color: #fff; }
+b { font-weight: 600; }
+code { padding: 0.12em 0.4em; border-radius: 4px; background: #121318; font: 0.86em ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace; white-space: nowrap; }
+.address { white-space: normal; overflow-wrap: anywhere; }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+
+header { display: flex; align-items: center; gap: 12px; }
+header p { margin: 0; font-weight: 600; }
+.lead { margin-top: 24px; font-size: 1.3125rem; line-height: 1.5; }
+
+/* Tlačidlá s prehliadačmi */
+.picker { min-width: 0; margin: 48px 0 0; padding: 0; border: 0; }
+legend { margin-bottom: 14px; padding: 0; color: var(--muted); }
+.keys { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.keys input { position: absolute; opacity: 0; }
+.keys span {
+  display: grid;
+  place-items: center;
+  height: clamp(60px, 11vw, 104px);
+  border-radius: 8px;
+  background: var(--key);
+  font: 600 clamp(0.875rem, 4.4vw, 1.75rem)/1 var(--label);
+  cursor: pointer;
+}
+.keys span:hover { background: var(--key-hover); }
+.keys :checked + span { background: var(--lit); box-shadow: inset 0 0 0 2px var(--lit-line); color: #fff; animation: light 0.45s ease-out; }
+.keys :focus-visible + span { outline: 3px solid var(--link); outline-offset: 3px; }
+@keyframes light { from { background: var(--key); box-shadow: inset 0 0 0 2px transparent; } }
+.notice { max-width: none; margin: 16px 0 0; padding: 12px 16px; border-radius: 8px; background: #4a3512; color: #ffe2ab; }
+
+/* Stiahnutie a postup */
+.browser { display: grid; grid-template-columns: 340px 1fr; gap: 28px 72px; margin-top: 40px; }
+.download {
+  display: grid;
+  place-items: center;
+  min-height: 76px;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--console);
+  font: 600 1.625rem/1 var(--label);
+  text-decoration: none;
+}
+.download:hover { background: var(--lit-line); color: var(--console); }
+.get p { margin: 14px 0 0; color: var(--muted); }
+ol { margin: 18px 0 0; padding: 0; list-style: none; counter-reset: step; }
+li { position: relative; margin-bottom: 14px; padding-left: 40px; counter-increment: step; }
+li::before { content: counter(step); position: absolute; left: 0; top: -0.13em; color: var(--muted); font: 600 1.5rem/1.35 var(--label); }
+ol + p { margin: 22px 0 0; padding-left: 40px; color: var(--muted); }
+li button { min-width: 92px; height: 28px; margin-left: 2px; padding: 0 8px; border: 0; border-radius: 6px; background: var(--key); color: inherit; font: 600 0.9375rem/1 var(--label); cursor: pointer; }
+li button:hover { background: var(--key-hover); }
+
+/* O čom to je, pre koho to je, dobré vedieť */
+.desk section { margin-top: 60px; }
+.desk section + section { margin-top: 88px; }
+h2 + p { margin-top: 16px; }
+.screens { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 40px; }
+figure { margin: 0; }
+figure img { display: block; width: 100%; height: auto; border-radius: 10px; }
+figcaption { margin-top: 16px; text-wrap: pretty; }
+.split { display: grid; grid-template-columns: 340px 1fr; gap: 16px 72px; }
+.split p:last-child { margin-bottom: 0; }
+dl { margin: 0; }
+dt { font-weight: 600; }
+dd { max-width: 62ch; margin: 2px 0 20px; color: var(--muted); text-wrap: pretty; }
+dd:last-child { margin-bottom: 0; }
+
+footer { padding-block: 28px; color: var(--muted); }
+footer p { margin: 0; }
+
+@media (max-width: 860px) {
+  .browser, .split { grid-template-columns: 1fr; }
+  .screens { grid-template-columns: minmax(0, 340px); }
+  .console, .desk { padding-bottom: 64px; }
+  h1 { margin-top: 44px; }
+  .desk section { margin-top: 36px; }
+  .desk section + section { margin-top: 64px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .keys :checked + span { animation: none; }
+}

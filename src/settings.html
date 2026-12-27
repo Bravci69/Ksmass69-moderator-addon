@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="sk">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width">
+    <title>Ksmass69 – ovládanie streamu</title>
+    <link rel="stylesheet" href="settings.css">
+  </head>
+  <body>
+    <main>
+      <p>Tlačidlá nájdeš nad políčkom chatu na <a href="https://www.twitch.tv/ksmass69" target="_blank">twitch.tv/ksmass69</a>.</p>
+      <form>
+        <label for="lol">Scény pre League of Legends</label>
+        <textarea id="lol" rows="4" spellcheck="false"></textarea>
+
+        <label for="other">Scény pre ostatné hry</label>
+        <textarea id="other" rows="5" spellcheck="false"></textarea>
+        <p class="hint">Každá scéna na vlastný riadok, presne ako v OBS vrátane diakritiky.</p>
+
+        <label for="games">Hry v rýchlom výbere</label>
+        <textarea id="games" rows="3" spellcheck="false" placeholder="5 najhranejších hier automaticky"></textarea>
+        <p class="hint">Ak chceš vlastné hry, napíš ich najviac 5, každú na vlastný riadok.</p>
+
+        <label class="check"><input id="always" type="checkbox"> Zobraziť tlačidlá, aj keď na kanáli nemám rolu</label>
+        <p class="hint">Bot príkaz vykoná, len ak ti ho streamer povolil.</p>
+
+        <div class="buttons">
+          <button type="submit">Uložiť</button>
+          <button type="button" id="reset">Obnoviť pôvodné</button>
+          <span id="status" role="status"></span>
+        </div>
+      </form>
+    </main>
+    <script src="config.js"></script>
+    <script src="settings.js"></script>
+  </body>
+</html>
