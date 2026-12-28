@@ -1,0 +1,8 @@
+{
+  "since": "2026-12",
+  "publicKey": "BArRqkr/q7qRWlBdgpZQkn5eyQUbqMuHiAGTApbd4CC7VAB/hB6GhbMF23GwrsD4sAjtMQdZGb73mS7wEtGKuNA=",
+  "privateKey": "XHyfOXA8xT215WyXQh9Qw8UVgAJf081Hx+fBAcFM5JRXP348FO6T1zDfyvIz6DIL4LfRUYC/0HlS6R2IS+MnB6tayFP5AcEZPbuSdYLV9EyWHcv25XaxT0DumdhVvBtjJ6HbiLZjAY7JuonYO947t/wipL5fGDV3ISIw4GG31Jkdc+ri76Qs7YlHQQQM4PvAIdwcwUkWAbrAJQ==",
+  "iv": "Sm3eAScfK9HHVyGf",
+  "salt": "6dRO6Al3fJTj3zlJuRBbNA==",
+  "iterations": 600000
+}
