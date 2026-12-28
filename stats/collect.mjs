@@ -5,7 +5,7 @@
 // Skript vypíše, ktoré otázky treba konektorom ešte položiť. Odpovede si prečíta sám zo záznamu relácie, takže ich
 // nikto neprepisuje ručne. Keď má všetko, pridá meranie. Na disk idú čísla iba zašifrované.
 // S --partial zapíše aj neúplné meranie, keď niektorý zdroj neodpovedá.
-import { appendFileSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { appendFileSync, existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { seal } from '../docs/statistiky/crypto.js';
@@ -38,6 +38,9 @@ function newestTranscript() {
   return files.sort((a, b) => statSync(b).mtimeMs - statSync(a).mtimeMs)[0];
 }
 
+const parse = (text) => { try { return JSON.parse(text); } catch { return null; } }; // null je chybové hlásenie, nie dáta
+
+// Konektor má v názve nástroja raz svoje meno, inokedy náhodné ID. Berú sa preto odpovede všetkých a vyberá sa podľa ich tvaru.
 function* answers() {
   const calls = new Set();
   for (const line of readFileSync(newestTranscript(), 'utf8').split('\n')) {
@@ -45,14 +48,14 @@ function* answers() {
     const entry = JSON.parse(line);
     if (now - Date.parse(entry.timestamp) > 3 * HOUR || !Array.isArray(entry.message?.content)) continue;
     for (const block of entry.message.content) {
-      if (block.type === 'tool_use' && /^mcp__.*(buffer|zapier)/i.test(block.name)) calls.add(block.id);
+      if (block.type === 'tool_use' && block.name.startsWith('mcp__')) calls.add(block.id);
       if (block.type !== 'tool_result' || !calls.has(block.tool_use_id)) continue;
-      const parts = typeof block.content === 'string' ? [{ text: block.content }] : block.content;
+      const parts = typeof block.content === 'string' ? [{ text: block.content }] : block.content ?? [];
       for (const { text = '' } of parts) {
         const file = text.match(/saved to:? (\/\S+\.(?:txt|json))/)?.[1]; // dlhú odpoveď relácia odloží do súboru
-        for (const part of file ? JSON.parse(readFileSync(file, 'utf8')) : [{ text }]) {
-          try { yield JSON.parse(part.text); } catch { /* chybové hlásenie, nie dáta */ }
-        }
+        const saved = file && existsSync(file) ? parse(readFileSync(file, 'utf8')) : null;
+        if (Array.isArray(saved)) yield* saved.map((part) => parse(part.text));
+        else yield saved ?? parse(text);
       }
     }
   }
