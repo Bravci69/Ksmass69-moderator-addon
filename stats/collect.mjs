@@ -49,9 +49,11 @@ function* answers() {
     if (now - Date.parse(entry.timestamp) > 3 * HOUR || !Array.isArray(entry.message?.content)) continue;
     for (const block of entry.message.content) {
       if (block.type === 'tool_use' && block.name.startsWith('mcp__')) calls.add(block.id);
-      if (block.type !== 'tool_result' || !calls.has(block.tool_use_id)) continue;
+      if (block.type !== 'tool_result') continue;
       const parts = typeof block.content === 'string' ? [{ text: block.content }] : block.content ?? [];
       for (const { text = '' } of parts) {
+        if (/^Zapísané do docs\/statistiky\/data\/\d/m.test(text)) forget(); // staršie odpovede už patria predošlému meraniu
+        if (!calls.has(block.tool_use_id)) continue;
         const file = text.match(/saved to:? (\/\S+\.(?:txt|json))/)?.[1]; // dlhú odpoveď relácia odloží do súboru
         const saved = file && existsSync(file) ? parse(readFileSync(file, 'utf8')) : null;
         if (Array.isArray(saved)) yield* saved.map((part) => parse(part.text));
@@ -67,6 +69,13 @@ const analytics = new Map();
 let bufferPage = null;
 let uploads = [];
 let subscribers = null;
+
+function forget() {
+  for (const known of [buffer, videos, analytics]) known.clear();
+  bufferPage = null;
+  uploads = [];
+  subscribers = null;
+}
 
 function read(node) {
   if (!node || typeof node !== 'object') return;

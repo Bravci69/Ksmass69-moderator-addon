@@ -24,9 +24,11 @@ export function buildModel(snapshots) {
   const followers = { born: 0, marks: [] };
   const measured = Object.fromEntries(NETWORKS.map((network) => [network, new Set()]));
 
+  // Čo zdroj tentoraz nedal, ostáva z predošlého merania.
   const addMark = (marks, day, values) => {
+    const known = marks.at(-1)?.values;
     if (marks.at(-1)?.day === day) marks.pop();
-    if (!marks.length || marks.at(-1).day < day) marks.push({ day, values });
+    if (!marks.length || marks.at(-1).day < day) marks.push({ day, values: values.map((value, i) => value ?? known?.[i] ?? null) });
   };
 
   for (const snapshot of snapshots.toSorted((a, b) => a.at - b.at)) {
