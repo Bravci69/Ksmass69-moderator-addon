@@ -136,16 +136,35 @@ export function createChart(plot) {
     return { out, ends };
   }
 
-  // Čiary, ktoré končia tesne pri sebe, dostanú jeden spoločný popis.
+  // Výška čiary aj medzi dňami. Za jej koncom nie je nič.
+  function heightAt(network, left) {
+    const at = state.from + ((left - margin.left) / inner().width) * (state.to - state.from);
+    if (at < state.from || at > end(network)) return null;
+    const [before, after] = [Math.floor(at), Math.ceil(at)].map((day) => y(view.model.total(network, day) - state[`${network}Base`]));
+    return before + (after - before) * (at - Math.floor(at));
+  }
+
+  // Čiary, ktoré končia tesne pri sebe, dostanú jeden spoločný popis. Popis, ktorým by prechádzala cudzia čiara,
+  // sa vynechá, lebo by vyzeral ako jej. Názvy s farbami sú vždy aj v tlačidlách pod grafom.
   function names(ends) {
     if (view.networks.length < 2) return '';
+    const shown = ends.filter(({ strength }) => strength > 0.5).sort((a, b) => a.height - b.height);
     const labels = [];
-    for (const { network, left, height } of ends.filter(({ strength }) => strength > 0.5).sort((a, b) => a.height - b.height)) {
-      const near = labels.find((label) => height - label.height < 24 && Math.abs(left - label.left) < 100);
-      if (near) near.names.push(NAMES[network]);
-      else labels.push({ left, height, names: [NAMES[network]] });
+    for (const { network, left, height } of shown) {
+      const near = labels.find((label) => height - label.low < 36 && Math.abs(left - label.left) < 100);
+      if (near) near.networks.push(network);
+      else labels.push({ left, height, networks: [network] });
+      (near ?? labels.at(-1)).low = height;
     }
-    return labels.map(({ left, height, names: list }) => `<text class="name" x="${left}" y="${height - 13}" text-anchor="end" opacity="${state.sum}">${list.join(', ')}</text>`).join('');
+    return labels.map(({ left, height, networks }) => {
+      const text = networks.map((network) => NAMES[network]).join(', ');
+      const across = [0, 0.25, 0.5, 0.75, 1].map((share) => left - share * text.length * 7);
+      const crossed = shown.some(({ network }) => !networks.includes(network) && across.filter((at) => {
+        const other = heightAt(network, at);
+        return other !== null && other > height - 32 && other < height;
+      }).length > 1);
+      return crossed ? '' : `<text class="name" x="${left}" y="${height - 13}" text-anchor="end" opacity="${state.sum}">${text}</text>`;
+    }).join('');
   }
 
   function columns() {
